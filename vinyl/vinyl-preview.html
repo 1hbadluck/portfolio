@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Đĩa thử · Nguyễn Nguyên Minh</title>
+  <style>
+    * { box-sizing:border-box }
+    body {
+      margin:0;
+      color:#2a2a23;
+      background:#f3f0e7;
+      font:16px/1.45 "Segoe UI",system-ui,sans-serif;
+    }
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:url(grain.png);
+      opacity:.07;
+      mix-blend-mode:multiply;
+    }
+    .sheet { width:min(89%,1320px);margin:auto }
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:clamp(1.2rem,4vh,3.5rem) 0 1rem;
+      border-bottom:1px solid #726d5b70;
+    }
+    header span { display:flex;align-items:center;gap:.85rem }
+    .imprint, .album {
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      font:600 .73rem/1.5 Consolas,monospace;
+    }
+    .imprint::before {
+      content:"";
+      height:2rem;
+      width:2rem;
+      border-radius:50%;
+      background:radial-gradient(circle,#f3f0e7 7%,#ad502c 8% 28%,transparent 29%),
+        repeating-radial-gradient(circle,#2a2a23 0 2px,#f3f0e7 2px 3px);
+    }
+    h1 { font:italic 1.22rem Georgia,serif;margin:0 }
+    main {
+      min-height:calc(92svh - 4rem);
+      display:grid;
+      grid-template-columns:minmax(0,1.42fr) minmax(18rem,1fr);
+      gap:7%;
+      align-items:center;
+      padding:3rem 0;
+    }
+    .stage {
+      width:min(100%,72svh);
+      justify-self:center;
+      position:relative;
+      aspect-ratio:1;
+      border-radius:50%;
+      box-shadow:0 2px 2px #38291855, 0 10px 16px -5px #38291844, 0 28px 46px -18px #38291840;
+      isolation:isolate;
+    }
+    [data-press="0"] { --crop:0%; --ink-crop:-3.5%; --ink:#63442e; --veil:.25 }
+    [data-press="1"] { --crop:50%; --ink:#282947; --veil:.15 }
+    [data-press="2"] { --crop:100%; --ink:#503121; --veil:.22 }
+    .record,.sample {
+      position:relative;
+      border-radius:50%;
+      background:linear-gradient(rgb(255 250 237 / var(--veil)),rgb(255 250 237 / var(--veil))),
+        url(pressing-watercolors.png) var(--crop) center / 300% 100%;
+      box-shadow:inset 0 0 0 1px #523d2e66,inset 0 0 0 3px #fff8,inset 0 0 10px #2a171055;
+    }
+    .record {
+      width:100%;
+      height:100%;
+      animation:spin 6s linear infinite paused;
+      container-type:inline-size;
+    }
+    .spinning .record { animation-play-state:running }
+    @keyframes spin { to { transform:rotate(1turn) } }
+    .record::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      pointer-events:none;
+      mask-image:radial-gradient(closest-side,transparent 33%,black 34% 99%,transparent 100%);
+    }
+    .record::before {
+      background:repeating-radial-gradient(circle closest-side,#24192a24 0 .4px,#fffffa18 .8px,transparent 1.25px 2.3px),
+        radial-gradient(closest-side,transparent 37%,#23181430 37.2%,transparent 38% 54%,#23181433 54.2%,transparent 55% 74%,#23181430 74.2%,transparent 75% 94%,#241c2238 94.2%,transparent 95%);
+    }
+    .label {
+      position:absolute;
+      inset:33.5%;
+      border-radius:50%;
+      background:#faf4e8;
+      color:var(--ink);
+      box-shadow:0 0 0 1px #52443766,inset 0 0 0 .9cqw #faf4e8,inset 0 0 0 1cqw #77645270;
+      display:grid;
+      place-items:center;
+    }
+    .label::before {
+      content:"";
+      width:74%;
+      aspect-ratio:1;
+      background:url(pressing-ink.png) var(--ink-crop,var(--crop)) center / 300% 100%;
+      mix-blend-mode:multiply;
+      transform:translateY(-5%);
+    }
+    .label::after,.sample::after {
+      content:"";
+      position:absolute;
+      inset:46.5%;
+      background:#302a24;
+      border-radius:50%;
+      box-shadow:0 1px 1px #fff,inset 0 2px 3px #080603;
+    }
+    .label span { position:absolute;top:10%;font:600 1.35cqw Georgia,serif;letter-spacing:.15em }
+    .label em { position:absolute;bottom:12%;font:italic 1.7cqw Georgia,serif }
+    button { font:inherit;color:inherit;cursor:pointer;border:0;background:none }
+    button:focus-visible { outline:2px solid #964422;outline-offset:4px }
+    .pick {
+      width:100%;
+      text-align:left;
+      display:flex;
+      gap:clamp(.8rem,1.8vw,1.8rem);
+      align-items:center;
+      border-bottom:1px solid #726d5b52;
+      padding:clamp(1rem,2.6vh,2rem) 0;
+    }
+    .sample { flex:0 0 19%;aspect-ratio:1;transition:transform .3s }
+    .sample::before { content:"";position:absolute;inset:33%;border-radius:50%;background:#faf4e8 }
+    .pick:hover .sample { transform:rotate(25deg) }
+    .pick strong { display:block;font:normal clamp(1.42rem,2.5vw,2.6rem)/1.12 Georgia,serif;letter-spacing:-.04em }
+    .album { display:block;margin-top:.5rem;color:#635f56;font-size:clamp(.63rem,.86vw,.78rem) }
+    .pick[aria-pressed=true] strong { color:#9e4828;font-style:italic }
+    .pick[aria-pressed=true]::after { content:"";margin-left:auto;border-radius:50%;background:#9e4828;flex:0 0 .48rem;height:.48rem }
+    #spin {
+      margin-top:2.2rem;
+      padding:.85rem 1.5rem;
+      border-radius:3rem;
+      background:#2a2a23;
+      color:#fff9ef;
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+    }
+    #spin::before { content:"";border-left:.65rem solid;border-block:.4rem solid transparent }
+    #spin[aria-pressed=true]::before { border-block:0;border-inline:.19rem solid;height:.8rem;width:.22rem }
+    @media(max-width:760px) {
+      main { grid-template-columns:1fr;gap:1.4rem;min-height:0;padding:2rem 0 }
+      .stage { width:min(91%,46svh) }
+      .sample { flex-basis:3.2rem }
+      .pick { padding:.7rem 0 }
+      .album { margin-top:.22rem }
+      #spin { margin:1.4rem auto 0 }
+      header { padding:1rem 0 }
+      h1 { font-size:1rem }
+      .imprint { font-size:.65rem;gap:.5rem }
+    }
+    @media(prefers-reduced-motion:reduce) { .pick:hover .sample { transform:none } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <span class="imprint">Nguyễn Nguyên Minh</span>
+      <h1>Bản thử đĩa than</h1>
+    </header>
+    <main>
+      <div class="stage" data-press="1" role="img" aria-label="Midnight Currents">
+        <div class="record">
+          <div class="label"><span>nnm</span><em>Midnight Currents</em></div>
+        </div>
+      </div>
+      <div>
+        <div role="group" aria-label="Chọn mẫu đĩa">
+          <button class="pick" data-press="1" aria-pressed="true">
+            <span class="sample"></span>
+            <span><strong>Midnight Currents</strong><span class="album">Hồ sơ &amp; Học vấn</span></span>
+          </button>
+          <button class="pick" data-press="2" aria-pressed="false">
+            <span class="sample"></span>
+            <span><strong>Autumn Reverie</strong><span class="album">Kỹ năng &amp; Dự án</span></span>
+          </button>
+          <button class="pick" data-press="0" aria-pressed="false">
+            <span class="sample"></span>
+            <span><strong>Morning Impression</strong><span class="album">Kinh nghiệm &amp; Liên hệ</span></span>
+          </button>
+        </div>
+        <button id="spin" aria-pressed="false">Quay thử</button>
+      </div>
+    </main>
+  </div>
+  <script>
+    const stage = document.querySelector('.stage');
+    const choices = document.querySelectorAll('.pick');
+    const spin = document.querySelector('#spin');
+    for (const choice of choices) {
+      choice.onclick = () => {
+        const title = choice.querySelector('strong').textContent;
+        stage.dataset.press = choice.dataset.press;
+        stage.setAttribute('aria-label', title);
+        stage.querySelector('em').textContent = title;
+        for (const button of choices) button.setAttribute('aria-pressed', button === choice);
+      };
+    }
+    spin.onclick = () => {
+      const running = stage.classList.toggle('spinning');
+      spin.setAttribute('aria-pressed', running);
+      spin.textContent = running ? 'Dừng quay' : 'Quay thử';
+    };
+  </script>
+</body>
+</html>

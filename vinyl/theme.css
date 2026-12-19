@@ -1,0 +1,17 @@
+:root{
+  color-scheme:light;
+  --ground:#eeebe4; --ink:#282924; --muted:#585a51; --line:#c9c7ba;
+  --paper:#f9f7f0; --glass:rgba(249,247,240,.91); --accent:#98482d;
+  --deck-wood:#ddb077; --crate-wood:#ac7953;
+  --serif:"Instrument Serif",Cambria,"Times New Roman",serif;
+  --sans:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#242822; --ink:#f6f0df; --muted:#c2c3b5; --line:#50564a;
+  --paper:#292e27; --glass:rgba(44,50,41,.92); --accent:#f2ad87;
+}
+[data-palette="clay"] {--stock:#ce714d;--print:#272e28;--cream:#f6dfae}
+[data-palette="blue"] {--stock:#546f7b;--print:#152d38;--cream:#f3ddb4}
+[data-palette="olive"]{--stock:#8b997a;--print:#233b32;--cream:#f2e4c2}

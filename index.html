@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-edition="draft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Personal portfolio — International Economics</title>
+  <meta name="description" content="Explore a personal portfolio on vinyl: profile, projects, experience, education and contact details. A text version of the CV is available directly.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Personal portfolio on vinyl">
+  <meta property="og:description" content="Choose a record, turn it over and lower the needle to explore the CV.">
+  <meta property="og:image" content="vinyl/cover-preview.jpg">
+  <meta property="og:image:alt" content="A maple turntable with an acrylic platter and a crate of portfolio records.">
+  <link rel="icon" href="vinyl/record.png" type="image/png">
+  <link rel="stylesheet" href="vinyl/theme.css">
+  <link rel="stylesheet" href="vinyl/studio.css">
+  <script src="vinyl/theme.js"></script>
+  <script defer src="vinyl/vendor/three.min.js"></script>
+  <script defer src="vinyl/pressings.js"></script>
+  <script defer src="vinyl/sleeves.js"></script>
+  <script defer src="vinyl/art.js"></script>
+  <script defer src="vinyl/models.js"></script>
+  <script defer src="vinyl/scene.js"></script>
+  <script defer src="vinyl/player.js"></script>
+  <script defer src="vinyl/locale.js"></script>
+  <script defer src="vinyl/studio.js"></script>
+  <script defer src="vinyl/entry.js"></script>
+</head>
+<body>
+  <section class="entry-menu" id="entry-menu" aria-labelledby="entry-title" hidden>
+    <div class="entry-record" aria-hidden="true"></div>
+    <div class="entry-copy">
+      <h1 id="entry-title"><span data-ui="">Portfolio</span><em data-ui="">on vinyl.</em></h1>
+      <div class="entry-actions">
+        <button class="entry-start" id="entry-start" type="button" data-ui="">Start</button>
+        <a id="entry-cv" href="#cv" data-ui="">Read CV</a>
+        <audio id="entry-audio" src="vinyl/audio/menu.m4a" data-track="The Little Things That Mean So Much" data-artist="Teddy Wilson" preload="none" loop></audio>
+      </div>
+    </div>
+  </section>
+  <main>
+    <section id="portfolio" data-ui-label="" aria-label="Interactive personal portfolio" hidden>
+      <h1 data-ui="" class="sr-only">Personal portfolio on vinyl</h1>
+      <canvas id="desk" tabindex="0" role="group" data-ui-label="" aria-label="Interactive turntable and record crate" aria-describedby="instructions"></canvas>
+      <p data-ui="" class="sr-only" id="instructions">Choose the crate to browse. Arrow keys browse sleeves. Enter picks up a sleeve or record. Drag the label to carry, drag the rim to turn, or press F to flip. Enter places a held record or lowers a seated record’s needle. Escape returns to the turntable, shelving a held record first.</p>
+      <button id="crate-tag" class="object-tag" type="button"><i aria-hidden="true"></i><span data-ui="">Browse records</span></button>
+      <button id="turntable-tag" class="object-tag" type="button" hidden><i aria-hidden="true"></i><span data-ui="">Back to turntable</span></button>
+      <span id="sleeve-target" class="object-tag" aria-hidden="true" hidden>Sleeve opening</span>
+      <button id="cue-tag" class="object-tag" type="button" hidden><i aria-hidden="true"></i><span data-ui="">Lower needle</span></button>
+      <button id="volume" class="volume-hit" type="button" role="slider" data-ui-label="" aria-label="Turntable volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-describedby="vol-help"></button>
+      <span data-ui="" id="vol-help" class="sr-only">Drag up or right to increase. Use arrow keys for five percent steps. Click or press M to mute.</span>
+      <output id="vol-tip" hidden>Volume 20%</output>
+      <div id="desk-photos" hidden></div>
+      <aside id="notes" aria-labelledby="notes-title" hidden inert>
+        <div class="liner">
+          <span class="micro" id="notes-code"></span>
+          <h2 id="notes-title" tabindex="-1"></h2>
+          <div id="notes-body"></div>
+        </div>
+      </aside>
+      <footer id="playback-dock" class="playback-dock" hidden>
+        <button id="playback-toggle" type="button" data-ui-label="" aria-label="Playback controls" aria-expanded="false" aria-controls="playback-panel"></button>
+        <div id="playback-panel" class="playback-panel" inert aria-hidden="true">
+          <div class="playback">
+            <div class="track-time"><span id="track-status"></span><span><span id="elapsed">0:00</span> / <span id="length">1:00</span></span></div>
+            <input type="range" id="seek" min="0" max="60" step=".1" value="0" data-ui-label="" aria-label="Playback position">
+            <button data-ui="" type="button" id="audio-retry" class="link-button" hidden>Play audio</button>
+          </div>
+          <nav class="liner-actions" data-ui-label="" aria-label="Record controls">
+            <button data-ui="" id="needle" type="button">Lift needle</button>
+            <button data-ui="" id="other-side" type="button">Flip record</button>
+            <button data-ui="" id="change-record" type="button">Change record</button>
+          </nav>
+        </div>
+      </footer>
+      <p id="inspect-description" hidden></p>
+      <div id="context" hidden>
+        <p id="gesture-hint"></p>
+        <div class="context-actions">
+          <button id="prev" type="button" data-ui-label="" aria-label="Previous sleeve" hidden>‹</button>
+          <button id="primary" type="button" hidden></button>
+          <button id="next" type="button" data-ui-label="" aria-label="Next sleeve" hidden>›</button>
+          <button data-ui="" id="flip-hand" type="button" hidden>Flip record</button>
+          <button data-ui="" id="to-turntable" type="button" hidden>Back to turntable</button>
+          <button data-ui="" id="return-record" type="button" hidden>Return to sleeve</button>
+        </div>
+      </div>
+      <a data-ui="" class="read-link" id="read-cv" href="#cv">Read CV</a>
+      <p class="sr-only" role="status" aria-live="polite" id="announcement"></p>
+    </section>
+    <section id="cv" class="cv-view" aria-labelledby="cv-title">
+      <div class="cv-nav"><a data-ui="" id="back" href="#portfolio" hidden>Return to turntable</a></div>
+      <div class="intro"><h1 id="cv-title" tabindex="-1"><span data-ui="Curriculum">Curriculum</span> <em data-ui="vitae.">vitae.</em></h1></div>
+      <div class="releases">
+        <article class="release" data-record="ho-so" data-art="dunes" data-palette="clay">
+          <h2 data-ui="">Profile &amp; education</h2>
+          <section class="side" data-side="A" data-audio="vinyl/audio/1a.m4a" data-track="Corcovado" data-artist="Stan Getz &amp; João Gilberto">
+            <h3 data-ui="">Profile &amp; about</h3>
+            <div class="side-copy">
+              <div class="profile-photos portrait-photo">
+                <button type="button" aria-label="Chân dung Nguyễn Nguyên Minh"><img src="vinyl/anh.jpg" alt="" draggable="false"></button>
+              </div>
+              <p class="person-name">Nguyễn Nguyên Minh</p>
+              <p data-ui="">Third-year International Economics student</p>
+              <p data-ui="">High-Quality Program, Cohort K63 · Foreign Trade University (FTU)</p>
+              <h4 data-ui="">About</h4>
+              <p data-ui="">Frank, introspective, and highly committed.</p>
+            </div>
+          </section>
+          <section class="side" data-side="B" data-audio="vinyl/audio/1b.m4a" data-track="Moonglow" data-artist="Benny Goodman and His Orchestra">
+            <h3 data-ui="">Education &amp; qualifications</h3>
+            <div class="side-copy">
+              <h4 data-ui="">Foreign Trade University (FTU)</h4>
+              <p data-ui="">International Economics, High-Quality Program, Cohort K63 · Third year</p>
+              <h4 data-ui="">Yên Hòa High School</h4>
+              <h4 data-ui="">Qualifications</h4>
+              <ul>
+                <li data-ui="">IELTS — International English Language Testing System: overall band score of 7.5/9.0</li>
+                <li data-ui="">SAT — Standardized college admissions test: total score of 1500/1600</li>
+                <li data-ui="">SACE — South Australian Certificate of Education: senior secondary qualification from South Australia</li>
+              </ul>
+            </div>
+          </section>
+        </article>
+
+        <article class="release" data-record="cong-viec" data-art="steps" data-palette="blue">
+          <h2 data-ui="">Skills &amp; projects</h2>
+          <section class="side" data-side="A" data-audio="vinyl/audio/2a.m4a" data-track="There Will Never Be Another You" data-artist="Chet Baker">
+            <h3 data-ui="">Skills &amp; interests</h3>
+            <div class="side-copy">
+              <h4 data-ui="">Skills</h4>
+              <p data-ui="">Fluency in English, econometrics, data analytics, AI applications, and machine learning.</p>
+              <h4 data-ui="">Interests</h4>
+              <p data-ui="">Photography</p>
+              <p data-ui="">Travelling, trekking</p>
+              <p data-ui="">Jazz and vinyls</p>
+              <div class="profile-photos">
+                <button type="button" data-ui-label="" aria-label="Street beneath a cloudy sky"><img src="vinyl/interest-street.jpg" alt="" draggable="false"></button>
+                <button type="button" data-ui-label="" aria-label="Rooftops seen from above"><img src="vinyl/interest-rooftops.jpg" alt="" draggable="false"></button>
+                <button type="button" data-ui-label="" aria-label="Ornate roof against the sun"><img src="vinyl/interest-temple.jpg" alt="" draggable="false"></button>
+              </div>
+            </div>
+          </section>
+          <section class="side" data-side="B" data-audio="vinyl/audio/2b.m4a" data-track="Early Autumn" data-artist="Woody Herman and His Orchestra">
+            <h3 data-ui="">Projects</h3>
+            <div class="side-copy">
+              <div class="track-list">
+                <details class="track" open>
+                  <summary data-ui="">Applied Machine Learning Research Project on FDI and Emissions</summary>
+                  <p><small>2026–2027</small></p>
+                  <p data-ui="">Applying Gradient Boosting and Random Forest methods to assess the importance of FDI in forecasting emissions. Responsible for data processing and modeling.</p>
+                </details>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <article class="release" data-record="ket-noi" data-art="arches" data-palette="olive">
+          <h2 data-ui="">Experience &amp; contact</h2>
+          <section class="side" data-side="A" data-audio="vinyl/audio/3a.m4a" data-track="Misty" data-artist="Laufey">
+            <h3 data-ui="">Experience &amp; activities</h3>
+            <div class="side-copy">
+              <ol class="timeline">
+                <li><small>2022–2024</small><h4 data-ui="">Vitamin Smile Charity Club — Human Resources</h4></li>
+                <li><small>2024–2025</small><h4 data-ui="">English Teaching Assistant — Apollo</h4></li>
+                <li><small>2024–2026</small><h4 data-ui="">Freelance Private Tutor</h4></li>
+              </ol>
+            </div>
+          </section>
+          <section class="side" data-side="B" data-audio="vinyl/audio/3b.m4a" data-track="I Wish You Love" data-artist="Laufey">
+            <h3 data-ui="">Contact &amp; CV</h3>
+            <div class="side-copy">
+              <dl class="facts"><dt>Email</dt><dd><a href="mailto:nnm200627@gmail.com">nnm200627@gmail.com</a></dd></dl>
+              <a data-ui="" class="button primary pdf-link" data-pdf download hidden>Download CV (PDF)</a>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+  <button id="entry-music" class="entry-music" type="button" data-ui-label="" aria-label="Background music" aria-pressed="false" hidden><span aria-hidden="true">&#9834;</span></button>
+  <button id="language-toggle" class="language-switch" type="button" hidden>VI</button>
+  <button id="theme-toggle" class="theme-switch" type="button" hidden aria-label="Switch theme"><span aria-hidden="true"></span></button>
+</body>
+</html>

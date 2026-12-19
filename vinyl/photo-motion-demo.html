@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử hiệu ứng chèn ảnh</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #151310;
+    color: #f8efde;
+    font: 16px system-ui, sans-serif;
+  }
+  main { width: min(100%, 720px); }
+  h1 { margin: 0 0 16px; font: 600 clamp(1.6rem, 5vw, 2.6rem) Georgia, serif; }
+  .stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 4vw, 32px);
+    place-items: center;
+    padding: clamp(16px, 4vw, 32px);
+    min-height: clamp(290px, 58vh, 460px);
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #403026, #211b17 76%);
+    border: 1px solid #594b3b;
+    border-radius: 12px;
+  }
+  figure {
+    width: 100%;
+    margin: 0;
+    padding: 10px 10px 23px;
+    background: #f2e7d3;
+    box-shadow: 0 18px 40px #0009;
+    transform-origin: left center;
+    transform: var(--rest);
+  }
+  .left {
+    --entry: translate(-175%, 35%) rotateY(-48deg) rotate(-18deg);
+    --rest: translateY(8%) rotate(-6deg);
+  }
+  .right {
+    grid-column: 3;
+    grid-row: 1;
+    --entry: translate(175%, 32%) rotateY(48deg) rotate(22deg);
+    --rest: translateY(8%) rotate(6deg);
+  }
+  .center {
+    grid-column: 2;
+    grid-row: 1;
+    --entry: translate(-72%, -130%) rotateX(45deg) rotate(-15deg);
+    --rest: translateY(-12%) rotate(5deg);
+  }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  button {
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 1px solid #c8ab86;
+    border-radius: 6px;
+    background: #332820;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+</style>
+<main>
+  <h1>Thử hiệu ứng chèn ảnh</h1>
+  <div class="stage">
+    <figure class="left"><img src="cover-preview.jpg" alt="Ảnh mẫu bên trái"></figure>
+    <figure class="right"><img src="wood.png" alt="Ảnh mẫu bên phải"></figure>
+    <figure class="center"><img src="record.png" alt="Ảnh mẫu ở giữa"></figure>
+  </div>
+  <button type="button">Phát lại hiệu ứng</button>
+</main>
+<script>
+  const photos = document.querySelectorAll('figure');
+  const replay = document.querySelector('button');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let animations = [];
+
+  function slidePhotoIn() {
+    animations.forEach(animation => animation.cancel());
+    animations = Array.from(photos, (photo, index) => photo.animate(
+      reducedMotion.matches
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [
+            { opacity: 0, transform: 'perspective(850px) var(--entry)' },
+            { opacity: 0.85, offset: 0.24 },
+            { opacity: 1, transform: 'perspective(850px) var(--rest)' },
+          ],
+      {
+        duration: reducedMotion.matches ? 180 : 1300,
+        delay: reducedMotion.matches ? 0 : index * 90,
+        fill: 'backwards',
+        easing: 'cubic-bezier(.22,.65,.28,1)',
+      }
+    ));
+  }
+
+  replay.addEventListener('click', slidePhotoIn);
+  slidePhotoIn();
+</script>
+</html>

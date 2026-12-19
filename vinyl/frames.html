@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Thử viền hoa lá — Portfolio</title>
+  <link rel="icon" href="record.png" type="image/png">
+  <link rel="stylesheet" href="frames.css">
+  <script defer src="botanical.js"></script>
+  <script defer src="frames.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="border" aria-hidden="true"></canvas>
+    <div class="portfolio-layer" id="portfolio-layer" hidden>
+      <iframe id="portfolio" title="Portfolio gốc để thử hiệu ứng viền" data-src="../index.html?border=external" tabindex="-1"></iframe>
+    </div>
+    <section id="quiet" class="quiet">
+      <div class="preview-heading">
+        <p class="eyebrow">BỘ VIỀN HOA LÁ</p>
+        <h1 id="effect-name">Ivy<span>.</span></h1>
+        <p id="effect-description">Dây thường xuân và lá xanh đan quanh viền, lay nhẹ theo gió.</p>
+      </div>
+      <div class="interaction-test">
+        <span class="mini-record" aria-hidden="true"></span>
+        <label for="sample">CV mô phỏng · thử nhập văn bản</label>
+        <input id="sample" type="text" placeholder="Gõ một vài chữ ở đây…" autocomplete="off">
+        <span class="subtle">Lớp viền không chặn chuột hoặc bàn phím.</span>
+      </div>
+    </section>
+    <div class="readout" id="readout" hidden><span id="live-name">Ivy</span><span id="live-state">Đang chạy</span></div>
+  </main>
+  <section id="controls" aria-labelledby="controls-title">
+    <div class="controls-head">
+      <div><h2 id="controls-title">Chọn một viền</h2><p>Chỉ xem thử · chưa ghép vào website</p></div>
+      <button id="hide-controls" type="button" class="icon-button" aria-label="Ẩn bảng chọn để xem rõ toàn màn hình" title="Ẩn bảng chọn">×</button>
+    </div>
+    <div class="effect-list" role="group" aria-label="Sáu kiểu viền cây cỏ">
+      <button class="effect is-active" type="button" data-effect="ivy" aria-pressed="true"><span class="swatch"><canvas width="174" height="94" aria-hidden="true"></canvas></span><span class="effect-title">Ivy</span><span class="effect-note">Dây thường xuân</span></button>
+      <button class="effect" type="button" data-effect="meadow" aria-pressed="false"><span class="swatch"><canvas width="174" height="94" aria-hidden="true"></canvas></span><span class="effect-title">Meadow</span><span class="effect-note">Hoa cỏ đồng nội</span></button>
+      <button class="effect" type="button" data-effect="fern" aria-pressed="false"><span class="swatch"><canvas width="174" height="94" aria-hidden="true"></canvas></span><span class="effect-title">Fern</span><span class="effect-note">Lá dương xỉ</span></button>
+      <button class="effect" type="button" data-effect="sakura" aria-pressed="false"><span class="swatch"><canvas width="174" height="94" aria-hidden="true"></canvas></span><span class="effect-title">Sakura</span><span class="effect-note">Hoa anh đào</span></button>
+      <button class="effect" type="button" data-effect="nightgarden" aria-pressed="false"><span class="swatch"><canvas width="174" height="94" aria-hidden="true"></canvas></span><span class="effect-title">Night Garden</span><span class="effect-note">Khu vườn đêm</span></button>
+      <button class="effect" type="button" data-effect="pampas" aria-pressed="false"><span class="swatch"><canvas width="174" height="94" aria-hidden="true"></canvas></span><span class="effect-title">Pampas</span><span class="effect-note">Cỏ lau màu kem</span></button>
+    </div>
+    <div class="settings">
+      <button id="play" type="button" class="primary">Nhấc kim thử</button>
+      <button id="enabled" type="button" class="toggle" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Hiện viền</button>
+      <label class="intensity">Cường độ <input id="intensity" type="range" min="10" max="100" step="5" value="80"><output id="intensity-value" for="intensity">80%</output></label>
+      <label class="backdrop">Nền <select id="background"><option value="dark">Tối</option><option value="light">Sáng</option><option value="portfolio">Portfolio</option></select></label>
+    </div>
+    <p id="trigger-note">Mô phỏng phát đĩa + CV mở. Bấm Nhấc kim thử để viền tắt.</p>
+    <p id="motion-note" hidden>Thiết bị đang bật giảm chuyển động. Viền được giữ tĩnh; hoạt ảnh được giữ tĩnh.</p>
+  </section>
+  <button id="show-controls" class="show-controls" type="button" hidden>Chọn viền / điều chỉnh</button>
+  <span class="sr" role="status" id="announcement"></span>
+</body>
+</html>
