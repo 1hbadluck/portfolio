@@ -67,7 +67,7 @@
         yaw=mobile?-19:-11;elev=mobile?31:25;points=cratePoints(3.57);
         rect=mobile?[.12,.94,.14,.74]:[.42,.95,.07,.83];
       }else if(mode==="work"){
-        yaw=mobile?-72:-13;elev=mobile?54:35;
+        yaw=-13;elev=35;
         points=[...this.deckBounds,...cratePoints(4.48)];
         rect=mobile?[.026,.974,.045,.79]:[.035,.971,.06,.84];
       }else if(mode==="read"){
