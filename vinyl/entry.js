@@ -19,18 +19,23 @@
   music.setAttribute("aria-pressed","true");
   music.title=audio.dataset.track+" — "+audio.dataset.artist;
   audio.addEventListener("play",()=>music.setAttribute("aria-pressed","true"));
+  let played=false;
+  audio.addEventListener("playing",()=>{played=true;});
   function playIntro(){
     audio.play().catch(()=>{});
   }
   music.addEventListener("click",()=>{
-    if(!audio.paused){
+    if(played&&!audio.paused){
       audio.pause();music.setAttribute("aria-pressed","false");
     }else{
       music.setAttribute("aria-pressed","true");playIntro();
     }
   });
   menu.addEventListener("pointerdown",event=>{
-    if(event.target!==music && audio.paused && music.getAttribute("aria-pressed")==="true")playIntro();
+    if(!music.contains(event.target) && audio.paused && music.getAttribute("aria-pressed")==="true")playIntro();
+  },{once:true});
+  menu.addEventListener("keydown",event=>{
+    if(!music.contains(event.target) && audio.paused && music.getAttribute("aria-pressed")==="true")playIntro();
   },{once:true});
   playIntro();
 
